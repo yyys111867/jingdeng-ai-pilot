@@ -124,7 +124,7 @@ Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可�
 - **AI 参与度高**：玩法由人决定；Unity 版代码由 DeepSeek-Flash-1214（4.1）实现、MiniMax-M4 主持与审核；Godot 简易版由 GPT（改版）实现。模型名只代表当时使用的版本。
 - **代码未经完整重构审查**：粗扫（类型 / 方法 / 私有字段引用计数）未发现死代码——零引用的 5 个方法分别被测试、调试探针或 Unity 反射入口使用；未发现注释掉的代码块与 TODO 遗留。但 Unity 表现层 UI 文件偏大（`UiFactory` 781 行、`PlatformUI` 812 行、`HubUI` 640 行、`SettingsUI` 602 行），可读性与拆分仍有优化空间；完整静态分析（编译器级）未做。
 - **美术与音乐**：像素素材来自 AI 生成图经 `tools/pixelize.py` 量化，BGM 为 AI 生成；生成内容的版权与可商用性请按所在平台规则自行评估。
-- **Unity 试玩包**：归档中有 Windows x64 构建；本仓库不含二进制，Releases 另附。
+- **Unity 试玩包**：本仓库不含二进制；Releases 提供 Windows x64 试玩包——Godot 六井篇（`JingDeng-SixWells-Windows-x64.zip`）与 Unity 首版切片（2026-12-17，`JingDeng-Windows-x64.zip`）。
 
 ## 第三方参考与原创性
 
