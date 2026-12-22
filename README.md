@@ -132,6 +132,14 @@ Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可�
 - 同期参考过的其他工程（`heretic`、`local-3d-character-pipeline`）未被引入或使用；后者在设计稿中明确标注“与 2D 像素无关，不用”。
 - 仓库不包含 Unity / Godot 引擎本体；若通过 Releases 使用构建产物，其中引擎运行时按各自许可证分发（Godot 构建附 `Godot-NOTICES.txt`）。
 
+## 反馈与贡献
+
+- 错漏反馈 / 建议：走 [Issues](../../issues)（已配问题模板）。
+- 修改流程与本地验证命令：见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant 2.1）。
+- 安全相关问题请勿公开提 Issue，按 [SECURITY.md](SECURITY.md) 私下报告。
+- 仓库附带 `.github/workflows/tests.yml`，push / PR 时自动跑 JS 规则层 108 项测试。
+
 ## 许可
 
 - 代码：MIT（见 `LICENSE`）。

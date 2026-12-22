@@ -1,0 +1,58 @@
+name: 问题反馈
+description: 报告文档错误、复现问题、测试失败或仓库内容问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: 发生了什么？与预期有什么不一致？
+      placeholder: 例如：README 中的验证命令跑不通 / 某处文档引用失效
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 给出可以独立复现的最小步骤或命令
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+      description: 你原本期望发生什么？
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及部分
+      options:
+        - 文档 / README
+        - JS 对照版（src/tests）
+        - C# 规则层（JingDeng/Assets/Scripts/Core）
+        - Unity 表现层
+        - Godot 简易版（JingDengGodot）
+        - 工具 / 素材（tools/）
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 操作系统与版本（Node / .NET / Godot / Unity，按需填）
+      placeholder: 例如：Windows 11 · Node 22.12 · .NET 6.0 · Godot 4.6.3
+    validations:
+      required: false
