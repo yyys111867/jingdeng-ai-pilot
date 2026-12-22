@@ -1,0 +1,48 @@
+{
+  "source": "./art-src/jd-items.png",
+  "grid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "outDir": "./JingDeng/Assets/Resources/Art",
+  "sheet": "./tools/art-preview/items.png",
+  "scale": 8,
+  "cells": [
+    {
+      "id": "item_cup_half",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_saucer",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_spool",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_oil_pot",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_tray_wood",
+      "mode": "key_fit",
+      "w": 32,
+      "h": 16
+    },
+    {
+      "id": "item_wick",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    }
+  ]
+}

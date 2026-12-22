@@ -1,0 +1,94 @@
+{
+  "source": ".art-src/jd-player.png",
+  "grid": {
+    "cols": 5,
+    "rows": 2
+  },
+  "outDir": ".JingDeng/Assets/Resources/Art",
+  "sheet": ".tools/art-preview/player.png",
+  "scale": 8,
+  "tol": 60,
+  "resample": "dominant",
+  "extraPalette": [
+    "7078F0",
+    "4050B8",
+    "202C70",
+    "283C78"
+  ],
+  "cells": [
+    {
+      "id": "player_00",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_01",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_02",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_03",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_04",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_05",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_06",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_07",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_08",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player"
+    },
+    {
+      "id": "player_09",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24,
+      "group": "player",
+      "offset": [
+        0,
+        -2
+      ]
+    }
+  ]
+}

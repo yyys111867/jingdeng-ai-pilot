@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "Pixel art sprite sheet, flat cel-shaded 16-bit style, 4 columns by 2 rows of equal square panels, whole image 2:1 aspect ratio, each panel isolated on solid pure magenta #FF00FF. One object per panel, centered, filling about 80% of the panel, identical visual scale and line weight across all panels. 1-pixel dark outlines (#1A212B), flat fills only, no gradients, no anti-aliasing, no dithering, no text, no labels, no frames, no grid lines, no ground shadows, no panel dividers. Palette: wood #5B3A22 #7C4F2B #A8703C #C89B6A, gold #C88A1E #F2B84B #FFE08A, cream #F2E9D0 #D9C9A3, tin/stone grey #7A7F8E #9A9FAB #C4C7CF #E8E2D0, red #7A2A22 #B8452F #E05A4A, moss green #4E7A45 #8DB36A, teal #1F4E5A #2F7F86. Row 1 left to right: (1) an upright silver sewing thimble, bell shape, tiny dimple dots; (2) closed tailor scissors, blades pointing up-right, round brown ring handles lower-left; (3) a small wide wooden sewing box with a red cloth band and a gold clasp; (4) a red hand rattle drum, round drumhead facing viewer, wooden handle down, one bead on a string each side. Row 2 left to right: (5) a short green bamboo whistle, diagonal tube, mouth slit and finger holes; (6) a diamond paper kite, red and cream panels, crossed wooden frame, short ribbon tail; (7) a wooden rocking horse in side view facing left, wide horizontal silhouette, red saddle, curved rocker; (8) a squat cold-silver tin teapot, spout left, loop handle right, domed lid with knob, wide horizontal silhouette. Keep at least 4% pure magenta margin around the canvas edges.",
+      "aspect_ratio": "2:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-relics"
+    }
+  ]
+}

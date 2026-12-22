@@ -1,0 +1,67 @@
+{
+  "source": "./art-src/jd-ui-rooms.png",
+  "grid": {
+    "cols": 4,
+    "rows": 2
+  },
+  "outDir": "./JingDeng/Assets/Resources/Art",
+  "sheet": "./tools/art-preview/ui-rooms.png",
+  "scale": 8,
+  "tol": 60,
+  "extraPalette": [
+    "4E7A2A",
+    "2F4A1E",
+    "6E9A3A",
+    "283414"
+  ],
+  "cells": [
+    {
+      "id": "icon_room_relic",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_rock",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_water",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_wind",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_shadow",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_root",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_room_wick",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "icon_sub_relic",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    }
+  ]
+}

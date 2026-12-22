@@ -1,0 +1,37 @@
+{
+  "source": "./tools/screenshots/settings-hub.png",
+  "grid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "outDir": "./tools/art-preview/selftest",
+  "sheet": "./tools/art-preview/selftest-sheet.png",
+  "scale": 6,
+  "cells": [
+    {
+      "id": "t_wall",
+      "mode": "opaque_fill",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "t_item",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16,
+      "tol": 20
+    },
+    {
+      "id": "t_player",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 24
+    },
+    {
+      "id": "t_big",
+      "mode": "key_fit",
+      "w": 32,
+      "h": 16
+    }
+  ]
+}

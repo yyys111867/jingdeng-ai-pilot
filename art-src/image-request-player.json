@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "Pixel art sprite sheet, 5x2 grid of ten equal 2:3 panels on one canvas, pure flat magenta (#FF00FF) background. Same small child explorer in every panel: 3/4 side view facing right, full body, centered, same size, feet on one bottom baseline with magenta margin; climbing frames seen from behind. Coarse 16x24-ready pixel art: large square pixels, flat colors, hard edges, 1px #0E1116 outline, 3-4 tones per material; no anti-aliasing, gradients, dithering or blur. Oversized deep indigo hood (#33264A/#4A3560, #7B5EA7 lit edge), cream face (#F2E9D0) with two dark dot eyes, red scarf (#B8452F), dark blue-grey tunic (#2C3645/#4B5870), small brown back-basket (#7C4F2B/#C89B6A), dark boots, one small brass lantern with bright golden flame (#F2C14E/#FFE08A/#FFF6CF) held at front/side; lantern always brightest; no pink or magenta clothing. Row 1: idle standing; idle breathing lower; walk with left leg forward; walk with legs together; walk with right leg forward. Row 2: climb with both arms up; climb with one arm higher and opposite knee up; jump takeoff, knees bent, lantern raised; jump rising, legs tucked, arms up; falling, arms out, legs apart, cloak flaring. No text, labels, borders, grid lines, frames, ground, shadows, extra objects or watermark.",
+      "aspect_ratio": "5:3",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-player"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "./art-src/jd-tiles.png",
+  "grid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "outDir": "./JingDeng/Assets/Resources/Art",
+  "sheet": "./tools/art-preview/tiles.png",
+  "scale": 8,
+  "cells": [
+    {
+      "id": "tile_wall",
+      "mode": "opaque_fill",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "tile_platform",
+      "mode": "opaque_fill",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "tile_ladder",
+      "mode": "key_fill",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "tile_door",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    }
+  ]
+}

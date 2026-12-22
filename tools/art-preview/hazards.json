@@ -1,0 +1,48 @@
+{
+  "source": "./art-src/jd-hazards.png",
+  "grid": {
+    "cols": 3,
+    "rows": 1
+  },
+  "outDir": "./JingDeng/Assets/Resources/Art",
+  "sheet": "./tools/art-preview/hazards.png",
+  "scale": 8,
+  "cells": [
+    {
+      "id": "rock",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16,
+      "rect": [
+        259,
+        149,
+        1207,
+        970
+      ]
+    },
+    {
+      "id": "dust",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16,
+      "rect": [
+        1712,
+        438,
+        1929,
+        681
+      ]
+    },
+    {
+      "id": "water",
+      "mode": "opaque_fill",
+      "w": 16,
+      "h": 16,
+      "rect": [
+        2372,
+        157,
+        3303,
+        962
+      ]
+    }
+  ]
+}

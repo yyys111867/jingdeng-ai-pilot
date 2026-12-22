@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "Instrumental looping background music for a quiet 2D pixel-art exploration game set in a dark old well: slow, gentle, mysterious and warm. Soft low drone, sparse music-box / kalimba melody in a minor key, faint warm pad like a small lantern flame, no drums, no vocals, no sudden loud parts; seamless loop, 90-120 seconds.",
+      "format": "mp3",
+      "bitrate": 128000,
+      "sample_rate": 44100,
+      "output_file": "jd-bgm"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "requests": [
+    {
+      "prompt": "Pixel art game tileset sheet laid out as a 2x2 grid of four square panels, each panel 1:1, on one canvas. Every panel is chunky 16x16 pixel art drawn with large square pixels and flat colors. Panel 1 (top-left): a seamless dark blue-grey stone well wall texture that fills the entire panel edge to edge. Panel 2 (top-right): a wooden plank floor board in warm brown that fills the entire panel edge to edge. Panel 3 (bottom-left): one segment of a wooden ladder with two vertical rails and three rungs, centered and spanning the full panel height, on a flat solid magenta background. Panel 4 (bottom-right): a small arched doorway in a stone frame with warm golden light glowing inside, centered and filling most of the panel, on a flat solid magenta background.",
+      "aspect_ratio": "1:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-tiles"
+    },
+    {
+      "prompt": "Pixel art game item sheet laid out as a 3x2 grid of six square panels, each panel 1:1, on one canvas. Each panel shows one small object centered and filling most of the panel, drawn as chunky 16x16 pixel art with large square pixels and flat colors, on a flat solid magenta background. Panel 1 (top-left): a broken half of a ceramic tea cup, pale cream with a thin blue rim. Panel 2 (top-middle): a small ceramic tea saucer seen from the side, pale cream. Panel 3 (top-right): a wooden thread spool wound with red thread. Panel 4 (bottom-left): a small brass oil pot with a curved spout. Panel 5 (bottom-middle): a wide rectangular wooden serving tray seen from above, twice as wide as tall. Panel 6 (bottom-right): a glowing lamp wick, a short braided cord with a bright golden flame at its tip.",
+      "aspect_ratio": "3:2",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-items"
+    },
+    {
+      "prompt": "Pixel art game hazard sheet laid out as a 3x1 row of three square panels, each panel 1:1, on one canvas. Every panel is chunky 16x16 pixel art drawn with large square pixels and flat colors. Panel 1 (left): a rounded grey-brown boulder, centered and filling most of the panel, on a flat solid magenta background. Panel 2 (middle): a small loose puff of pale dust and falling grit, centered, on a flat solid magenta background. Panel 3 (right): a seamless dark teal water texture that fills the entire panel edge to edge, with a lighter wavy line along the top edge.",
+      "aspect_ratio": "3:1",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-hazards"
+    },
+    {
+      "prompt": "Pixel art sprite sheet, 5x2 grid of ten equal 2:3 panels on one canvas, pure flat magenta (#FF00FF) background. Same small child explorer in every panel: 3/4 side view facing right, full body, centered, same size, feet on one bottom baseline with magenta margin; climbing frames seen from behind. Coarse 16x24-ready pixel art: large square pixels, flat colors, hard edges, 1px #0E1116 outline, 3-4 tones per material; no anti-aliasing, gradients, dithering or blur. Oversized deep indigo hood (#33264A/#4A3560, #7B5EA7 lit edge), cream face (#F2E9D0) with two dark dot eyes, red scarf (#B8452F), dark blue-grey tunic (#2C3645/#4B5870), small brown back-basket (#7C4F2B/#C89B6A), dark boots, one small brass lantern with bright golden flame (#F2C14E/#FFE08A/#FFF6CF) held at front/side; lantern always brightest; no pink or magenta clothing. Row 1: idle standing; idle breathing lower; walk with left leg forward; walk with legs together; walk with right leg forward. Row 2: climb with both arms up; climb with one arm higher and opposite knee up; jump takeoff, knees bent, lantern raised; jump rising, legs tucked, arms up; falling, arms out, legs apart, cloak flaring. No text, labels, borders, grid lines, frames, ground, shadows, extra objects or watermark.",
+      "aspect_ratio": "5:3",
+      "area": "2K",
+      "output_format": "png",
+      "output_file": "jd-player"
+    }
+  ]
+}

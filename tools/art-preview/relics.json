@@ -1,0 +1,61 @@
+{
+  "source": ".art-src/jd-relics.png",
+  "grid": {
+    "cols": 4,
+    "rows": 2
+  },
+  "outDir": ".JingDeng/Assets/Resources/Art",
+  "sheet": ".tools/art-preview/relics.png",
+  "scale": 8,
+  "tol": 60,
+  "cells": [
+    {
+      "id": "item_thimble",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_scissors",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_sewing_box",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_rattle",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_whistle",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_kite",
+      "mode": "key_fit",
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "item_horse",
+      "mode": "key_fit",
+      "w": 32,
+      "h": 16
+    },
+    {
+      "id": "item_tea_tin",
+      "mode": "key_fit",
+      "w": 32,
+      "h": 16
+    }
+  ]
+}

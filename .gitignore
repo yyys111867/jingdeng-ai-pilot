@@ -1,0 +1,36 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Godot
+JingDengGodot/.godot/
+*.translation
+
+# .NET
+bin/
+obj/
+*.user
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Unity (generated / caches)
+JingDeng/Library/
+JingDeng/Logs/
+JingDeng/Temp/
+JingDeng/Obj/
+JingDeng/UserSettings/
+JingDeng/*.csproj
+JingDeng/*.sln
+JingDeng/*.slnx
+
+# Build outputs & source art (distributed via Releases, not git)
+Builds/
+art-src/*.png
+art-src/*.jpg

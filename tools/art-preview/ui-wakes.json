@@ -1,0 +1,68 @@
+{
+  "source": "./art-src/jd-ui-wakes.png",
+  "grid": {
+    "cols": 4,
+    "rows": 2
+  },
+  "outDir": "./JingDeng/Assets/Resources/Art",
+  "sheet": "./tools/art-preview/ui-wakes.png",
+  "scale": 8,
+  "tol": 60,
+  "extraPalette": [
+    "9A2A2C",
+    "4E7A2A",
+    "2F4A1E",
+    "6E9A3A",
+    "283414"
+  ],
+  "cells": [
+    {
+      "id": "icon_wake_rock",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_wake_water",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_wake_wind",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_wake_shadow",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_wake_root",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_memory_1",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_memory_2",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    },
+    {
+      "id": "icon_memory_3",
+      "mode": "key_fit",
+      "w": 12,
+      "h": 12
+    }
+  ]
+}
