@@ -135,13 +135,13 @@ Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可�
 
 ## 项目状态与反馈
 
-**本仓库已通过 GitHub Archive 归档，进入只读状态：不再开发，不接受 Issue、PR 或推送。** 请把它当静态展示记录使用；Releases 里的试玩包仍可正常下载。
+**本仓库是已归档的展示项目：不继续开发，也不承诺维护。** Issue 和 PR 可能不会得到回复或合并，请把它当静态记录使用。
 
-- 自取：**Fork 或直接 clone 即可，无需许可**；本地验证命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 发现错误或想继续改：请在自己的 Fork 中进行；本仓库不再合并变更。
+- 欢迎自取：**Fork 或直接 clone 即可，无需等待许可**；本地跑测试的命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 若发现事实性错误或文档笔误，可以提 [Issues](../../issues)（已配模板），但请知悉可能无人处理；自己改好发 PR 也随缘合并。
 - 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant 2.1）。
-- 安全相关：只读归档不再受理报告，也不保证修复；请勿公开披露未修复的细节。
-- `.github/workflows/tests.yml` 保留作回归参考（JS 规则层 108 项测试），可在自己的 Fork 中手动运行。
+- 安全相关问题请勿公开提 Issue，按 [SECURITY.md](SECURITY.md) 私下报告。
+- `.github/workflows/tests.yml` 会在 push / PR 时自动跑 JS 规则层 108 项测试，仅作回归冒烟，不代表会对第三方改动做审阅。
 
 ## 许可
 
