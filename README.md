@@ -102,6 +102,7 @@ Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可�
 ├── JingDeng/Assets/Scripts/     Unity 规则层（Core）与表现层（Game）源码
 ├── JingDeng/Assets/Tests/       NUnit 测试（与 dotnet test 共用同一套文件）
 ├── JingDeng/Assets/Resources/   47 张精灵 + BGM
+├── JingDeng/Assets/Scenes/ Settings/ TextMesh Pro/   Unity 场景、URP 配置与 TMP Essentials
 ├── src/ tests/ server.mjs       JS 对照版与 108 项测试
 ├── tools/
 │   ├── CoreLib/ CoreTests/      不依赖 Unity 的 dotnet 验证工程（直接链接 Unity 源码）
@@ -112,8 +113,8 @@ Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可�
 └── screenshots/                 15 张实机截图
 ```
 
-> Unity 工程仅收录源码、测试、资源与项目设置，**不含 `Library/` 缓存、TMP 包与打包产物**；用 `dotnet test` 即可验证规则层。
-> Windows 可执行包与源码压缩包作为 GitHub **Releases** 附件发布（单文件超 100MB，不入 git 历史）。
+> Unity 工程已收录脚本、测试、美术音频、`Scenes/`、`Settings/`（URP 配置）与 `TextMesh Pro/`（TMP Essentials），用 Unity 6000.3.30f1 打开 `JingDeng/` 即可；不含 `Library/` 缓存与打包产物。规则层可脱离 Unity 用 `dotnet test` 验证（本机未启动 Unity 编辑器做打开实测）。
+> Windows 可执行包作为 GitHub **Releases** 附件发布（单文件超 100MB，不入 git 历史）：Godot 六井篇与 Unity 切片版各一个 zip。
 > 开发期的 `tools/screenshots/*`（早期 Unity 版实机截图）、`tools/scratch-*`（临时验证工程）与 `Builds/*` 未入库，相关引用在 `docs/交接说明-v2.md` 中有说明；Godot 版 15 张实机截图在 `screenshots/`。
 
 ## 已知不足与反思
