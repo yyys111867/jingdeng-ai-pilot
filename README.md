@@ -1,150 +1,136 @@
-# 《井灯》— 一次“AI 驾驶员”的完整交付记录
+# 《井灯》：多 AI 协作开发 2D 像素游戏的工程案例
 
-> 一个人 + 多个 AI 模型，从一页玩法设定做到 **可玩、可测试、可打包** 的 2D 像素平台游戏。
-> 这个仓库不是“AI 一键生成”的展示，而是一份可逐条核对的**驾驶记录**：怎么给模型立规矩、怎么拆原子工单、怎么设验收闸门、怎么处理编译半途崩掉的现场。
+> 一个人定玩法和验收，多个 AI 模型分角色写代码、审代码、出素材。本仓库保留从玩法设计稿、开发契约、原子工单、自动化测试到踩坑交接的完整工程档案，并附带**两个可直接试玩的 Windows 成品**。
 
-![苔井实机](screenshots/six-second.png)
-![危局](screenshots/six-danger.png)
-![十八芯齐明](screenshots/six-perfect.png)
+| 苔井实机（Godot 六井篇） | 潮水危局 | 十八芯齐明 |
+| :---: | :---: | :---: |
+| ![苔井实机](screenshots/six-second.png) | ![危局](screenshots/six-danger.png) | ![十八芯齐明](screenshots/six-perfect.png) |
 
-## 这是什么
+## 两个可玩成品与三套源码
 
-《井灯 · 潮回 · 六井篇》：2D 像素、单人、单屏竖井的街机式平台游戏。
+直接试玩请前往 [GitHub Releases v1.0](https://github.com/yyys111867/jingdeng-ai-pilot/releases/tag/v1.0) 下载 Windows x64 试玩包（二进制构建包单文件较大，不纳入 git 历史）：
 
-- **核心循环**：每口井里找金色灯芯。取第一枚之前潮水静止；取第一枚后潮水开始上涨，拿得越多涨得越快。带着灯芯回到“归”字井口按 E 结算。
-- **两张牌**：每口井 6 盏青灯，每趟每盏只能用一次——可以飞到灯的位置，飞行途中还能撞散追人的水鬼；下篇再加“冰印冻结潮水和水鬼 4 秒”“空中风向交替”。
-- **成绩**：每关单趟最多带回 3 枚灯芯，六关共 18 枚，全部拿满显示“十八芯齐明”；同分比最快回程。
-- **关卡**：上篇 苔井 / 悬桥 / 沉钟，下篇 霜泉 / 风窟 / 月蚀；480×270 逻辑分辨率，整数缩放。
+1. **《井灯》Unity 首版切片**（`JingDeng-Windows-x64.zip`，解压运行 `JingDeng/JingDeng.exe`）
+   按现行设计稿 `03-井灯玩法设计-v0.3.md` 实现的 2D 像素实时探索版。提着灯下三层竖井捡旧物、取灯芯，管理 5 格灯油、4 格背篓（栈结构）和 1 格跨趟保留的灯匣，每层到井台决定回井收手还是继续往下赌。
+2. **《井灯 · 潮回 · 六井篇》Godot 简易版**（`JingDeng-SixWells-Windows-x64.zip`，解压运行 `Godot-SixWells/JingDeng.exe`）
+   同题材衍生的单屏竖井街机平台版（即上方截图）。取第一枚灯芯后潮水上涨、越拿涨得越快；每口井 6 盏青灯每趟限用一次，借灯飞跃可撞散追人的水鬼；下篇加入冰印（冻结 4 秒）和风向交替。上篇苔井 / 悬桥 / 沉钟，下篇霜泉 / 风窟 / 月蚀，每关最多带回 3 枚灯芯，六关全满 18 枚显示“十八芯齐明”。
 
-三个实现都在本仓库：
+两版游戏同题材但玩法不同：Unity 版是按三版设计稿推进的探索向核心工程，Godot 版是用另一套模型单独做出的轻量街机版。仓库内一共收录三套源码：
 
-| 实现 | 位置 | 说明 |
+| 实现 | 目录 | 对应成品 / 用途 |
 |---|---|---|
-| Godot 4.6 简易版（六井篇） | `JingDengGodot/` | 3 个 GDScript 共 1402 行 + 6 个无头测试脚本；即上图版本 |
-| Unity 6000.3（v0.3 切片） | `JingDeng/Assets/Scripts` `Assets/Tests` | 纯 C# 规则层（零 UnityEngine）+ 表现层 + NUnit 测试 |
-| HTML5 / JS 对照版 | `src/` `tests/` | 规则层对照实现，零依赖，`node --test` 直接跑 |
+| Unity 6000.3 首版切片（v0.3） | `JingDeng/` | 可玩成品 1；纯 C# 规则层（零 UnityEngine）+ 表现层 + NUnit 测试 |
+| Godot 4.6 简易版（六井篇） | `JingDengGodot/` | 可玩成品 2；3 个 GDScript 共 1402 行 + 6 个无头测试脚本 |
+| HTML5 / JS 对照版 | `src/` `tests/` | 早期规则层对照实现，零依赖，`node --test` 直接运行 108 项测试 |
 
-## 分工（项目结束后核对口径）
+## 角色分工
 
-| 角色 | 谁 |
+| 角色 | 负责方 |
 |---|---|
-| 玩法决定与最终拍板 | **我（人类）** |
-| Godot 4.6 简易版（六井篇）实现 | GPT（GPT 改版） |
+| 玩法决定、需求变更与最终拍板 | 我（人类） |
 | Unity 版（v0.3 切片）主持与审核 | MiniMax-M4 |
 | Unity 版（v0.3 切片）代码实现 | DeepSeek-Flash-1214（4.1） |
-| JS 对照版 | 规则层早期规格实现（时间线见 `03-井灯玩法设计-v0.3.md` §17） |
-| 美术 / 音乐 | AI 生成（图像经 `tools/pixelize.py` 量化） |
+| Godot 4.6 简易版（六井篇）实现 | GPT（GPT 改版） |
+| JS 对照版 | 早期规则层规格实现（时间线见 `03-井灯玩法设计-v0.3.md` §17） |
+| 美术 / 音乐 | AI 生成（图像经 `tools/pixelize.py` 量化为 16px 像素精灵） |
 
-我作为设计者/驾驶员做的事：
+我在开发过程中具体管的事：
 
-- **决定玩法**：核心循环与规则取舍由我定——《井灯》的灯油 5 格、背篓 4 格栈、灯匣 1 格跨趟保留、井台三选一、灯芯与记忆等；以及明确禁止项（不做战斗、武器、等级、商店、永久死亡、联机、无限层，见设计稿 §11）。
-- **拍板设计变更**：`docs/项目蓝图-v2.md` §0 记录的三项 v2 变更由我拍板——① 先收拢 3 层完整内容 + 结局的编译闭环（M2.1）；② 井台支持直接用油壶（M2.2）；③ 新增体验与氛围重塑（M2.5），撤房间内三层叠字 HUD；M4 新机制一律延后。
-- **自测与节奏控制**：在 Unity 编辑器内自测并反馈（`docs/交接说明-v2.md` 记录“用户已在 Unity 自测，反馈没太大问题”）；M3 的正式 10 人试玩按我的决定暂缓，先产出 Windows 独立试玩包。
-- **确认分工与验收**：把实现交给模型执行，由 MiniMax-M4 主持与审核（评审意见、美术方向把关），最终由我确认交付。
+- 定玩法和红线：灯油 5 格、背篓 4 格栈、灯匣 1 格保底、井台三选一、灯芯与记忆等核心规则由我定；同时写死禁止项（不做战斗、武器、等级、商店、永久死亡、联机、无限层，见设计稿 §11）。
+- 拍板范围变更：`docs/项目蓝图-v2.md` §0 的三项变更由我决定——先收拢 3 层内容加结局的编译闭环（M2.1）、井台允许直接用油壶（M2.2）、撤掉房间内三层叠字 HUD 做氛围重塑（M2.5），M4 新机制延后。
+- 自测与收口：在 Unity 编辑器内自测反馈（见 `docs/交接说明-v2.md`）；暂缓原定的 10 人试玩（M3），优先产出两个 Windows 独立试玩包并确认交付。
 
-## 驾驶机制：模型如何被约束（仓库内可核对）
+## 多 AI 协作如何控质量（仓库内可逐条核对）
 
-1. **角色分工与铁律**——`AGENTS.md`、`docs/项目蓝图-v2.md` §4
-   - 主持/架构（强模型 + 我）：玩法设计、范围拍板、跨模块接口裁定；**不把未拍板的设计权下放给执行模型**。
-   - 执行角色（DeepSeek-Flash-1214）：按工单实现、补测试、跑验证、留截图；**一次只做 1 张工单**，遇到红灯当场修绿或停手上报。
-   - 独立验收（MiniMax-M4 或干净新会话）：只读核验代码、测试输出、实机截图，给 PASS / PARTIAL / FAIL；**严禁自产自审**（同一会话既产出又验收等于没验收）。
-2. **原子化工单**——`docs/DeepSeek-Flash-1214执行指导方案-v1.md`
-   - T1 把编译断口逐处列到文件:行号，并写明“允许修改的文件”“严禁修改的文件”和精确实现规格。
-   - 每张工单带完成定义，以及防卡死规则：同一问题连续 3 次修不掉，立刻停止、输出错误日志与已改文件清单，不许删测试硬凑。
-3. **可执行闸门**
-   - 规则层：纯 C#，`netstandard2.1` / C# 9，**零 UnityEngine、零 System.Random、零 DateTime**；`dotnet test` 必须全绿。
-   - 表现层：Unity `recompile` 0 Error + EditMode 测试全绿 + 关键画面截图目检。
-   - 不允许“只改代码没跑测试”算完成。
-4. **交接与踩坑沉淀**——`docs/交接说明-v2.md`（73KB）
-   - Unity 6 `BuildPlayer` 遇到中文工程路径会抛 `ExecutionEngineException: String conversion error: Illegal byte sequence`，并记录纯 ASCII 路径的可行绕法；
-   - 编辑器工程锁与 `unity cmd test run` 用法；TextMeshPro 缺 Essentials 文字不显示；AI 生成图量化为像素精灵时逐像素的返工记录（角色红围巾丢失、兜帽偏紫、图标品红残留、根须变棕）与非 16:9 窗口下键帽条遮挡的遗留取舍；均带命令、现象与结论。
-5. **踩过的坑写进流程**
-   - 曾出现“4 个文件改到一半、编译中断”的现场；后续在蓝图 §7 写明：纯 ASCII 路径 + 本地版本控制 + 完成一张工单验收 PASS 后打一个 commit，避免半途修改无法回滚。
+这个项目的重点不是“一句话让 AI 生成游戏”，而是记录怎么把多个模型约束在工程流程里：
 
-## 我实际跑过的验证（2026-12-22，在本仓库内）
+1. **角色分权与严禁自审**（`AGENTS.md`、`docs/项目蓝图-v2.md` §4）
+   主持与架构（我 + 强模型）负责玩法、范围和跨模块接口裁定，不把未拍板的设计权下放给执行模型。执行模型（DeepSeek-Flash-1214）一次只接一张工单，按契约写代码、补测试、跑验证；验收由独立审查角色（MiniMax-M4 或干净的新会话）只读核验代码、测试输出与实机截图，给出 PASS / PARTIAL / FAIL，禁止同一会话自产自审。
+2. **原子工单与防卡死规则**（`docs/DeepSeek-Flash-1214执行指导方案-v1.md`）
+   以 T1 为例，工单把编译断口精确列到 `文件:行号`，写明“允许改的文件”“禁止改的文件”和实现规格。每张工单带完成定义和熔断条件：同一问题连续 3 次修不好就停手，交出错误日志和已改文件清单，不许删测试硬凑绿灯。
+3. **可执行的验收闸门**
+   规则层限定为纯 C#（`netstandard2.1` / C# 9，零 `UnityEngine`、零 `System.Random`、零 `DateTime`），脱离 Unity 用 `dotnet test` 必须全绿；表现层要求 Unity `recompile` 0 Error、EditMode 测试全绿加关键画面截图目检。只改代码没跑测试不算完成。
+4. **交接记录与踩坑补丁**（`docs/交接说明-v2.md`，73KB）
+   记录了开发期遇到的工程坑和命令级绕法：Unity 6 `BuildPlayer` 在中文路径下抛 `ExecutionEngineException: String conversion error: Illegal byte sequence`（需纯 ASCII 路径）；编辑器已打开时的工程锁与 `unity cmd test run` 用法；TextMeshPro 缺 Essentials 导致文字不显示；AI 生成图量化为像素精灵时的逐像素返工（红围巾丢失、兜帽偏紫、图标品红残留、根须变棕）；以及非 16:9 窗口下键帽条遮挡的取舍。
+   中途出现过“4 个文件改到一半、编译中断”的现场，之后把教训写进蓝图 §7：统一纯 ASCII 路径、上本地版本控制、每张工单验收 PASS 后立即提交，避免半途改崩无法回滚。
 
-| 验证 | 命令 | 结果 |
+## 本地验证与工程规模
+
+2026-12-22 在本仓库干净克隆下实测结果：
+
+| 验证项 | 命令 | 结果 |
 |---|---|---|
 | JS 规则层 | `node --test "tests/*.test.js"` | **108 / 108 通过**（约 0.6 秒） |
 | C# 规则层 | `dotnet test tools/CoreTests/JingDeng.Core.Tests.csproj --nologo` | **159 / 159 通过**（约 0.6 秒） |
 | Godot 六井冒烟 | `godot --headless --path JingDengGodot --script res://tests/smoke.gd` | **PASS**：六口井取芯与回井、青灯、潮水、水鬼、冰印、风 |
-| Godot 通关路线 | `godot --headless --path JingDengGodot --script res://tests/routes.gd` | **全部通过**：六井 3 芯路线（2.15–3.25 秒/局）+ 六井 1 芯无灯路线（1.00–1.42 秒/局） |
+| Godot 通关路线 | `godot --headless --path JingDengGodot --script res://tests/routes.gd` | **全部通过**：六井 3 芯路线（2.15–3.25 秒/局）+ 1 芯无灯路线（1.00–1.42 秒/局） |
 
-Godot 命令里的 `godot` 换成你的 4.6.3 控制台版可执行文件即可（Windows 文件名形如 `Godot_v4.6.3-stable_win64_console.exe`）。
+Godot 命令里的 `godot` 换成你本机的 4.6.3 控制台版可执行文件（Windows 文件名形如 `Godot_v4.6.3-stable_win64_console.exe`）。
 
-## 数字
-
-| 项 | 数值 |
+| 模块 | 规模 |
 |---|---|
-| 规则层（Unity C# `Assets/Scripts/Core`） | 3297 行，0 处 UnityEngine 引用 |
-| 表现层（Unity C# `Assets/Scripts/Game`） | 6639 行 |
-| EditMode 测试（Unity 工程内） | 4680 行源码，`dotnet test` 执行 159 条 |
-| JS 对照版 | 规则层 2380 行 + 测试 3125 行（108 条） |
-| Godot 简易版 | 3 个脚本 1402 行 + 6 个测试脚本 624 行 |
-| 美术 / 音频（Unity 资源） | 47 张像素 PNG + 1 首循环 BGM；Godot 版复用其中 10 张角色帧与 BGM |
+| Unity 规则层（`Assets/Scripts/Core`） | 3297 行纯 C#，0 处 UnityEngine 引用 |
+| Unity 表现层（`Assets/Scripts/Game`） | 6639 行 C# |
+| Unity EditMode 测试（`Assets/Tests`） | 4680 行源码，`dotnet test` 执行 159 条 |
+| JS 对照版（`src/` `tests/`） | 规则层 2380 行 + 测试 3125 行（108 条） |
+| Godot 简易版（`JingDengGodot/`） | 3 个主脚本 1402 行 + 6 个测试脚本 624 行 |
+| 美术与音频 | 47 张像素 PNG + 1 首循环 BGM（Godot 版复用其中 10 张角色帧与 BGM） |
 | 设计稿迭代 | v0.1（13KB）→ v0.2（35KB）→ v0.3（53KB） |
 
 ## 仓库结构
 
 ```text
 .
-├── README.md                    本文件
-├── AGENTS.md                    给 AI 代理的项目铁律
-├── 03-井灯玩法设计-v0.1/0.2/0.3.md   玩法设计三版迭代（v0.3 为现行设计）
+├── README.md                            本文件
+├── AGENTS.md                            给 AI 代理的项目守则
+├── 03-井灯玩法设计-v0.1/0.2/0.3.md       玩法设计三版迭代（v0.3 为现行版本）
 ├── docs/
-│   ├── 项目蓝图-v1.md / v2.md       工程总纲、范围、里程碑、完成定义
-│   ├── 开发契约-CSharp-v1.md        规则层接口 / 文件所有权 / 事件 key
-│   ├── 开发契约-Unity表现层-v1.md   表现层接口与验证方式
-│   ├── 开发契约-v1.md               早期 JS 版契约（对照实现参考）
+│   ├── 项目蓝图-v1.md / v2.md           工程总纲、范围、里程碑、完成定义
+│   ├── 开发契约-CSharp-v1.md            规则层接口 / 文件所有权 / 事件 key
+│   ├── 开发契约-Unity表现层-v1.md        表现层接口与验证方式
+│   ├── 开发契约-v1.md                   早期 JS 版契约
 │   ├── DeepSeek-Flash-1214执行指导方案-v1.md   T1–T6 原子工单
-│   └── 交接说明-v1.md / v2.md       进度、已知坑、验证命令
-├── JingDengGodot/               Godot 4.6 简易版（六井篇），含 tests/ 无头测试与 art/
-├── JingDeng/Assets/Scripts/     Unity 规则层（Core）与表现层（Game）源码
-├── JingDeng/Assets/Tests/       NUnit 测试（与 dotnet test 共用同一套文件）
-├── JingDeng/Assets/Resources/   47 张精灵 + BGM
-├── JingDeng/Assets/Scenes/ Settings/ TextMesh Pro/   Unity 场景、URP 配置与 TMP Essentials
-├── src/ tests/ server.mjs       JS 对照版与 108 项测试
+│   └── 交接说明-v1.md / v2.md           进度、踩坑记录、验证命令
+├── JingDeng/                            Unity 6000.3 工程（Scripts / Tests / Resources / Scenes / Settings / TMP）
+├── JingDengGodot/                       Godot 4.6 简易版（六井篇），含 tests/ 无头测试与 art/
+├── src/ tests/ server.mjs               JS 对照版与 108 项测试
 ├── tools/
-│   ├── CoreLib/ CoreTests/      不依赖 Unity 的 dotnet 验证工程（直接链接 Unity 源码）
-│   ├── pixelize.py              AI 大图 → 16px 像素精灵量化脚本
-│   ├── art-preview/             各精灵的量化参数与预览拼图
-│   └── agent-scripts/           开发期经 Unity CLI 执行的驱动/探针脚本（文档引用的 31 个）
-├── art-src/*.json               图像 / BGM 生成请求（原图 40MB 未入库）
-└── screenshots/                 15 张实机截图
+│   ├── CoreLib/ CoreTests/              脱离 Unity 的 dotnet 验证工程（直接链接 Unity 源码）
+│   ├── pixelize.py                      AI 大图 → 16px 像素精灵量化脚本
+│   ├── art-preview/                     各精灵量化参数与预览拼图
+│   └── agent-scripts/                   开发期经 Unity CLI 执行的探针脚本（选录文档引用的 31 个）
+├── art-src/*.json                       图像 / BGM 生成请求（40MB 原图未入库）
+└── screenshots/                         15 张 Godot 六井篇实机截图
 ```
 
-> Unity 工程已收录脚本、测试、美术音频、`Scenes/`、`Settings/`（URP 配置）与 `TextMesh Pro/`（TMP Essentials），用 Unity 6000.3.30f1 打开 `JingDeng/` 即可；不含 `Library/` 缓存与打包产物。规则层可脱离 Unity 用 `dotnet test` 验证（本机未启动 Unity 编辑器做打开实测）。
-> Windows 可执行包作为 GitHub **Releases** 附件发布（单文件超 100MB，不入 git 历史）：Godot 六井篇与 Unity 切片版各一个 zip。
-> 开发期的 `tools/screenshots/*`（早期 Unity 版实机截图）、`tools/scratch-*`（临时验证工程）与 `Builds/*` 未入库，相关引用在 `docs/交接说明-v2.md` 中有说明；Godot 版 15 张实机截图在 `screenshots/`。
+> **Unity 工程说明**：`JingDeng/` 已收录脚本、测试、素材、`Scenes/`、`Settings/`（URP 配置）与 `TextMesh Pro/`（TMP Essentials），用 Unity 6000.3.30f1 打开即可，不含 `Library/` 缓存与构建产物。本仓库发布前已脱离 Unity 用 `dotnet test` 跑通规则层测试，但未启动 Unity 编辑器对当前快照做打开实测。
+> 开发期的 `tools/screenshots/*`（早期 Unity 实机截图）、`tools/scratch-*`（临时验证工程）与 `Builds/*` 未纳入仓库，相关路径见 `docs/交接说明-v2.md`。
 
-## 已知不足与反思
+## 已知不足
 
-- **没做过真实玩家试玩**：`docs/交接说明-v2.md` 与设计稿 §16 都写明“规则自洽 ≠ 好玩”。§12.3 的六条验收问题（井台是否犹豫、灯匣有没有用、失败后想不想重来等）目前没有采集数据，设计稿里给出的通过线是自定的、未测过的。
-- **简易 Godot 版体量小**：6 关同一套结构，只靠冰印与风向做变奏；1 芯通关线极短（约 1.0–1.4 秒/局），真正的挑战在 3 芯路线与刷时间，靠玩家自卷。
-- **AI 参与度高**：玩法由人决定；Unity 版代码由 DeepSeek-Flash-1214（4.1）实现、MiniMax-M4 主持与审核；Godot 简易版由 GPT（改版）实现。模型名只代表当时使用的版本。
-- **代码未经完整重构审查**：粗扫（类型 / 方法 / 私有字段引用计数）未发现死代码——零引用的 5 个方法分别被测试、调试探针或 Unity 反射入口使用；未发现注释掉的代码块与 TODO 遗留。但 Unity 表现层 UI 文件偏大（`UiFactory` 781 行、`PlatformUI` 812 行、`HubUI` 640 行、`SettingsUI` 602 行），可读性与拆分仍有优化空间；完整静态分析（编译器级）未做。
-- **美术与音乐**：像素素材来自 AI 生成图经 `tools/pixelize.py` 量化，BGM 为 AI 生成；生成内容的版权与可商用性请按所在平台规则自行评估。
-- **Unity 试玩包**：本仓库不含二进制；Releases 提供 Windows x64 试玩包——Godot 六井篇（`JingDeng-SixWells-Windows-x64.zip`）与 Unity 首版切片（2026-12-17，`JingDeng-Windows-x64.zip`）。
+- **没做过真实玩家试玩**：`docs/交接说明-v2.md` 和设计稿 §16 都写明“规则自洽不等于好玩”。设计稿 §12.3 的六条体验验证问题（井台是否犹豫、灯匣有没有用、失败后想不想重来等）没有采集到实测数据。
+- **Godot 简易版体量偏小**：6 关共用同一套结构，只靠冰印与风向做变奏；1 芯保底通关只需 1.0–1.4 秒/局，挑战集中在 3 芯路线和刷回程时间。
+- **代码未做系统重构与静态分析**：Unity 表现层的几个 UI 文件偏大（`UiFactory` 781 行、`PlatformUI` 812 行、`HubUI` 640 行、`SettingsUI` 602 行），拆分和可读性还有优化空间。
+- **AI 生成素材的商用限制**：像素素材由 AI 生成图经 `tools/pixelize.py` 量化得到，BGM 亦为 AI 生成，版权归属与可商用性需按对应生成平台条款自行评估。
 
 ## 第三方参考与原创性
 
-- **没有引入第三方代码或素材**。本仓库的代码、素材、工作流文档（`AGENTS.md`、蓝图、开发契约、原子化工单模板）均为本项目自写或 AI 生成为本项目产出，未包含外部模板或脚本文件。
-- 设计与实现期间**阅读过**开源项目 [Scallop-OpenSource](https://github.com/ASMALLSHELL/Scallop-OpenSource)（MIT，Unity 2D/URP 模块合集）。它在 `03-井灯玩法设计-v0.3.md` §17 被列为“现有模块”评估表，结论是：**这些模块面向 Unity 2022.3 / URP 14.0.0，Unity 6.3 下不采用**；「灯光半径 + 掩灯」无现成方案，在表现层自己做。源码中检索不到该项目的任何类名/符号，未拷贝其代码或资源。
-- 同期参考过的其他工程（`heretic`、`local-3d-character-pipeline`）未被引入或使用；后者在设计稿中明确标注“与 2D 像素无关，不用”。
-- 仓库不包含 Unity / Godot 引擎本体；若通过 Releases 使用构建产物，其中引擎运行时按各自许可证分发（Godot 构建附 `Godot-NOTICES.txt`）。
+- 仓库内的代码、素材与工作流文档（`AGENTS.md`、蓝图、开发契约、工单）均为本项目编写或由 AI 为本项目生成，未引入第三方代码库或外部模板。
+- 设计期间阅读并评估过开源项目 [Scallop-OpenSource](https://github.com/ASMALLSHELL/Scallop-OpenSource)（MIT，见 `03-井灯玩法设计-v0.3.md` §17），因面向 Unity 2022.3 / URP 14 未采用，未拷贝其代码或资源。
+- 仓库不包含 Unity / Godot 引擎本体；Releases 中的试玩包内含引擎运行时，按各自许可证分发（Godot 构建内附 `Godot-NOTICES.txt`）。
 
 ## 项目状态与反馈
 
-**本仓库是已完结的展示项目（仓库未归档，Issue / PR 仍可提交）：不继续开发，也不承诺维护。** Issue 和 PR 可能不会得到回复或合并，请把它当静态记录使用。
+**本仓库是已完结的展示项目（仓库未归档，Issue / PR 仍可提交）：不继续开发，也不承诺维护。** Issue 和 PR 可能不会得到回复或合并，请把它当作静态工程记录使用。
 
-- 欢迎自取：**Fork 或直接 clone 即可，无需等待许可**；本地跑测试的命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 若发现事实性错误或文档笔误，可以提 [Issues](../../issues)（已配模板），但请知悉可能无人处理；自己改好发 PR 也随缘合并。
-- 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant 2.1）。
-- 安全相关问题请勿公开提 Issue，按 [SECURITY.md](SECURITY.md) 私下报告。
-- `.github/workflows/tests.yml` 会在 push / PR 时自动跑 JS 规则层 108 项测试，仅作回归冒烟，不代表会对第三方改动做审阅。
+- 可以直接 Fork 或 clone，不用等许可；本地测试命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 发现事实错误或文档笔误，可以提 [Issues](../../issues)（已配模板），但可能没人处理；提 PR 也随缘合并。
+- 行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant 2.1）。
+- 安全问题不要公开提 Issue，请按 [SECURITY.md](SECURITY.md) 私下报告。
+- `.github/workflows/tests.yml` 会在 push / PR 时自动跑 JS 规则层的 108 项测试，只作回归冒烟，不代表会对第三方改动做审阅。
 
 ## 许可
 
 - 代码：MIT（见 `LICENSE`）。
 - 文档：CC BY 4.0。
-- 美术、音频、AI 生成素材：全部为 AI 生成，随项目作为展示素材一并提供，不额外附加使用限制；生成内容的权利归属与可商用性以生成平台条款为准。
+- 美术与音频：全部为 AI 生成，随项目作为展示素材提供，不额外附加使用限制；权利归属与可商用性以生成平台条款为准。
